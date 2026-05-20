@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎉 ¡MEDELLÍN AWAITS! 🎉</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;500;700;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #FF006E;
+            --secondary: #00D9FF;
+            --accent: #FFBE0B;
+            --dark: rgba(10, 14, 39, 0.75);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Fondo de Video Responsivo */
+        #bg-video {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -2;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.8));
+            z-index: -1;
+        }
+
+        /* Contenedor principal usando Flexbox */
+        .container {
+            position: relative;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; /* Empuja el título arriba y el contador abajo */
+            align-items: center;
+            padding: 40px 20px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .header-content {
+            margin-top: 20px;
+        }
+
+        h1 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: clamp(3rem, 8vw, 5rem); /* Tamaño fluido según la pantalla */
+            letter-spacing: 4px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            text-shadow: 0 0 25px rgba(255, 1, 110, 0.8);
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 3vw, 1.4rem);
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        /* Contenedor del cronómetro abajo */
+        .countdown-container {
+            background: var(--dark);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 2px solid var(--secondary);
+            border-radius: 24px;
+            padding: 30px 20px;
+            width: 100%;
+            max-width: 650px;
+            box-shadow: 0 0 40px rgba(0, 217, 255, 0.2);
+            margin-top: auto; /* Fuerza a irse hacia abajo */
+        }
+
+        /* Grid mejorado para Mobile */
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* 4 columnas fijas en horizontal */
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .number-box {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(0, 217, 255, 0.4);
+            border-radius: 14px;
+            padding: 12px 5px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .number { 
+            font-size: clamp(1.6rem, 5vw, 2.8rem); /* Tamaños fluidos para que no se rompa */
+            font-family: 'Space Grotesk', sans-serif; 
+            color: var(--accent); 
+            font-weight: 700; 
+            line-height: 1;
+        }
+        
+        .label { 
+            font-size: clamp(0.65rem, 2vw, 0.85rem); 
+            color: var(--secondary); 
+            text-transform: uppercase;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        .trip-info { 
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem); 
+            line-height: 1.5;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 15px;
+        }
+
+        /* Ajustes extra para pantallas muy pequeñas */
+        @media (max-width: 360px) {
+            .countdown-grid { gap: 6px; }
+            .countdown-container { padding: 20px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <video autoplay muted loop playsinline id="bg-video">
+        <source src="dulcinea.mp4" type="video/mp4">
+    </video>
+    <div class="overlay"></div>
+
+    <div class="container">
+        <div class="header-content">
+            <h1>🎉🫵PROYECTO MEDELLÍN 🐶🍑</h1>
+            <p class="subtitle">Aumentar el CR de los pibes</p>
+        </div>
+
+        <div class="countdown-container">
+            <div class="countdown-grid">
+                <div class="countdown-item"><div class="number-box"><div class="number" id="days">00</div><div class="label">Días</div></div></div>
+                <div class="countdown-item"><div class="number-box"><div class="number" id="hours">00</div><div class="label">Horas</div></div></div>
+                <div class="countdown-item"><div class="number-box"><div class="number" id="minutes">00</div><div class="label">Min</div></div></div>
+                <div class="countdown-item"><div class="number-box"><div class="number" id="seconds">00</div><div class="label">Seg</div></div></div>
+            </div>
+            <div class="trip-info">
+                📍 Lima, Perú ➡️ <strong>Medellín, Colombia</strong><br>
+                <strong>20 de Junio 2026</strong>
+                <strong> - Contenido exclusivo para fieles</strong>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateCountdown() {
+            const targetDate = new Date('2026-06-20T00:00:00').getTime();
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            if (diff > 0) {
+                document.getElementById('days').textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+                document.getElementById('hours').textContent = String(Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(Math.floor((diff % (1000 * 60)) / 1000)).padStart(2, '0');
+            } else {
+                // Si ya llegó la fecha
+                document.getElementById('countdown-grid').innerHTML = "<h2>¡LLEGÓ EL MOMENTO! ✈️</h2>";
+            }
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+</body>
+</html>
